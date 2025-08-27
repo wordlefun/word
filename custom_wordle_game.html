@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Custom Wordle Game</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; padding: 20px; }
+        .tile { display: inline-block; width: 40px; height: 40px; margin: 5px; font-size: 24px; font-weight: bold; line-height: 40px; border: 2px solid #ccc; }
+        .green { background-color: #6aaa64; color: white; }
+        .yellow { background-color: #c9b458; color: white; }
+        .gray { background-color: #787c7e; color: white; }
+        #word-select { margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+    <h1>Custom Wordle Game</h1>
+    <label for="word-select">Choose a target word:</label>
+    <select id="word-select">
+        <option value="BRAVE">BRAVE</option><option value="CLOUD">CLOUD</option><option value="MIRTH">MIRTH</option><option value="SPOIL">SPOIL</option><option value="TREND">TREND</option><option value="PLUMB">PLUMB</option><option value="QUACK">QUACK</option><option value="FROST">FROST</option><option value="GLARE">GLARE</option><option value="WOVEN">WOVEN</option><option value="CRISP">CRISP</option><option value="JELLY">JELLY</option><option value="VOUCH">VOUCH</option><option value="TWINE">TWINE</option><option value="BISON">BISON</option><option value="DIZZY">DIZZY</option><option value="KNACK">KNACK</option><option value="REACT">REACT</option><option value="SWORN">SWORN</option><option value="ZESTY">ZESTY</option><option value="BLINK">BLINK</option><option value="CHESS">CHESS</option><option value="DROOP">DROOP</option><option value="EAGER">EAGER</option><option value="FLARE">FLARE</option><option value="GRIND">GRIND</option><option value="HUMID">HUMID</option><option value="IVORY">IVORY</option><option value="JOKER">JOKER</option><option value="KNEEL">KNEEL</option><option value="LATCH">LATCH</option><option value="MOTEL">MOTEL</option><option value="NOBLE">NOBLE</option><option value="OCEAN">OCEAN</option><option value="PRISM">PRISM</option><option value="QUILT">QUILT</option><option value="RAVEN">RAVEN</option><option value="SCOOP">SCOOP</option><option value="THUMP">THUMP</option><option value="UNZIP">UNZIP</option><option value="VIRAL">VIRAL</option><option value="WALTZ">WALTZ</option><option value="XENON">XENON</option><option value="YACHT">YACHT</option><option value="ZONED">ZONED</option><option value="CRANE">CRANE</option><option value="STORM">STORM</option><option value="FIZZY">FIZZY</option><option value="BATCH">BATCH</option><option value="GHOUL">GHOUL</option>
+    </select>
+    <br><br>
+    <input type="text" id="guess-input" maxlength="5" placeholder="Enter your guess">
+    <button onclick="submitGuess()">Submit</button>
+    <div id="board"></div>
+    <script>
+        let targetWord = document.getElementById("word-select").value;
+        let attempts = 0;
+
+        document.getElementById("word-select").addEventListener("change", function() {
+            targetWord = this.value;
+            document.getElementById("board").innerHTML = "";
+            attempts = 0;
+        });
+
+        function submitGuess() {
+            const input = document.getElementById("guess-input");
+            const guess = input.value.toUpperCase();
+            if (guess.length !== 5) {
+                alert("Please enter a 5-letter word.");
+                return;
+            }
+            if (attempts >= 6) {
+                alert("No more attempts left!");
+                return;
+            }
+            const row = document.createElement("div");
+            for (let i = 0; i < 5; i++) {
+                const tile = document.createElement("div");
+                tile.classList.add("tile");
+                tile.textContent = guess[i];
+                if (guess[i] === targetWord[i]) {
+                    tile.classList.add("green");
+                } else if (targetWord.includes(guess[i])) {
+                    tile.classList.add("yellow");
+                } else {
+                    tile.classList.add("gray");
+                }
+                row.appendChild(tile);
+            }
+            document.getElementById("board").appendChild(row);
+            attempts++;
+            input.value = "";
+            if (guess === targetWord) {
+                alert("Congratulations! You guessed the word.");
+            } else if (attempts === 6) {
+                alert("Game over! The word was " + targetWord);
+            }
+        }
+    </script>
+</body>
+</html>
